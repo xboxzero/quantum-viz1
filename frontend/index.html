@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Water Visualizer</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div id="app">
+        <div id="header">
+            <h1>QUANTUM WATER VISUALIZER</h1>
+            <span id="status" class="status disconnected">Connecting...</span>
+        </div>
+
+        <div id="render-container"></div>
+
+        <div id="sidebar">
+            <div class="panel">
+                <h3>Input Controls</h3>
+                <div class="controls-row">
+                    <button id="btn-webcam" class="btn">📷 Enable Webcam</button>
+                    <button id="btn-audio" class="btn">🎤 Enable Audio</button>
+                </div>
+                <div id="webcam-container">
+                    <video id="webcam-video" autoplay playsinline muted></video>
+                    <canvas id="webcam-canvas"></canvas>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Quantum Parameters</h3>
+                <div class="slider-group">
+                    <div class="slider-label"><span>Qubits</span><span id="val-qubits">4</span></div>
+                    <input type="range" id="slider-qubits" min="2" max="6" step="1" value="4">
+                </div>
+                <div class="slider-group">
+                    <div class="slider-label"><span>Entanglement</span><span id="val-entanglement">0.70</span></div>
+                    <input type="range" id="slider-entanglement" min="0" max="1" step="0.01" value="0.7">
+                </div>
+                <div class="slider-group">
+                    <div class="slider-label"><span>Turbulence</span><span id="val-turbulence">0.50</span></div>
+                    <input type="range" id="slider-turbulence" min="0" max="1" step="0.01" value="0.5">
+                </div>
+                <div class="slider-group">
+                    <div class="slider-label"><span>Flow Speed</span><span id="val-flow_speed">0.50</span></div>
+                    <input type="range" id="slider-flow_speed" min="0" max="1" step="0.01" value="0.5">
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Bloch Spheres</h3>
+                <canvas id="bloch-canvas" class="dash-canvas" width="296" height="80"></canvas>
+            </div>
+
+            <div class="panel">
+                <h3>State Probabilities</h3>
+                <canvas id="prob-canvas" class="dash-canvas" width="296" height="80"></canvas>
+            </div>
+
+            <div class="panel">
+                <h3>Audio Spectrum</h3>
+                <canvas id="spectrum-canvas" class="dash-canvas" width="296" height="60"></canvas>
+            </div>
+
+            <div class="panel">
+                <h3>Circuit</h3>
+                <div id="circuit-display">Waiting for connection...</div>
+            </div>
+
+            <div class="panel">
+                <h3>Stats</h3>
+                <div id="quantum-stats"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/js/main.js"></script>
+</body>
+</html>
